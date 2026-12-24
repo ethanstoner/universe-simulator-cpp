@@ -8,7 +8,7 @@
       ],
       "emissive": true,
       "fixed": false,
-      "massKg": 1.9889199999999999e+30,
+      "massKg": 1.98841e+30,
       "name": "Sun",
       "positionMetres": [
         0,
@@ -18,9 +18,9 @@
       "radiusMetres": 696340000,
       "showTrail": false,
       "velocityMetresPerSecond": [
-        -15483.768563135403,
+        -15483.76848853463,
         0,
-        5806.4189861702225
+        5806.4189589360758
       ]
     },
     {
@@ -41,9 +41,9 @@
       "radiusMetres": 2439700,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        3160.9111114757943,
+        3158.5205935198228,
         0,
-        -38292.395394667692
+        -38286.741138789446
       ]
     },
     {
@@ -64,9 +64,9 @@
       "radiusMetres": 6051800,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        14750.433404789568,
+        14746.556904702795,
         0,
-        23488.825687163571
+        23486.558453726837
       ]
     },
     {
@@ -87,9 +87,9 @@
       "radiusMetres": 6371000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -15483.768563135403,
+        -15483.76848853463,
         0,
-        -23982.135056656498
+        -23978.315651495479
       ]
     },
     {
@@ -110,9 +110,9 @@
       "radiusMetres": 3389500,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -26162.892058640329,
+        -26161.52272323237,
         0,
-        27447.439234549729
+        27444.664428948603
       ]
     },
     {
@@ -133,9 +133,9 @@
       "radiusMetres": 69911000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -3307.0761017486893,
+        -3308.635815712958,
         0,
-        1072.3697347032276
+        1072.9761213957036
       ]
     },
     {
@@ -146,19 +146,19 @@
       ],
       "emissive": false,
       "fixed": false,
-      "massKg": 5.96676e+31,
+      "massKg": 5.9652299999999995e+31,
       "name": "Compact object",
       "positionMetres": [
         -1346380836300,
         0,
         523592547450
       ],
-      "radiusMetres": 354480.92837893189,
+      "radiusMetres": 354390.03217723785,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        516.23143686459662,
+        516.2315114653702,
         0,
-        -193.58101382977748
+        -193.5810410639242
       ]
     }
   ],

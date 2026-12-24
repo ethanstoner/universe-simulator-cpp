@@ -8,19 +8,19 @@
       ],
       "emissive": false,
       "fixed": false,
-      "massKg": 2.3867039999999999e+31,
+      "massKg": 2.386092e+31,
       "name": "Compact object",
       "positionMetres": [
         0,
         0,
         0
       ],
-      "radiusMetres": 106344.27851367956,
+      "radiusMetres": 106317.00965317136,
       "showTrail": false,
       "velocityMetresPerSecond": [
-        -0.0001116204038784175,
+        -0.0001116347175149342,
         0,
-        0.0001738928476540547
+        0.00017391514679406572
       ]
     },
     {
@@ -41,9 +41,9 @@
       "radiusMetres": 4000000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -0.0001116204038784175,
+        -0.0001116347175149342,
         0,
-        -729666.55174214591
+        -729572.99498774856
       ]
     },
     {
@@ -64,9 +64,9 @@
       "radiusMetres": 4000000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        436762.99705323199,
+        436706.99595471792,
         0,
-        -250535.85794867983
+        -250503.73461550081
       ]
     },
     {
@@ -87,9 +87,9 @@
       "radiusMetres": 4000000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        352099.65007911855,
+        352054.50438837474,
         0,
-        205924.70824309136
+        205898.30488491943
       ]
     },
     {
@@ -110,9 +110,9 @@
       "radiusMetres": 4000000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -2958.3125303076185,
+        -2957.9332199265291,
         0,
-        351864.02156133921
+        351818.90608260495
       ]
     },
     {
@@ -133,9 +133,9 @@
       "radiusMetres": 4000000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -273673.47597501765,
+        -273638.3859711212,
         0,
-        153941.15744631525
+        153921.41934130681
       ]
     },
     {
@@ -156,9 +156,9 @@
       "radiusMetres": 4000000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -245825.99409717036,
+        -245794.47465576598,
         0,
-        -146558.23262724307
+        -146539.44114972765
       ]
     }
   ],

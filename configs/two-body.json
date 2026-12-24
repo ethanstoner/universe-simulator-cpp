@@ -8,7 +8,7 @@
       ],
       "emissive": true,
       "fixed": false,
-      "massKg": 1.9889199999999999e+30,
+      "massKg": 1.98841e+30,
       "name": "Sun",
       "positionMetres": [
         0,
@@ -20,7 +20,7 @@
       "velocityMetresPerSecond": [
         0,
         0,
-        0.089446720017005474
+        0.089458190177963526
       ]
     },
     {
@@ -43,7 +43,7 @@
       "velocityMetresPerSecond": [
         0,
         0,
-        -29788.464596106704
+        -29784.645152241377
       ]
     }
   ],

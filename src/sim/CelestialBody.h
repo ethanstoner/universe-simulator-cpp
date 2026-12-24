@@ -35,8 +35,9 @@ struct CelestialBody {
     bool emissive = false;  // stars: drawn unlit and used as a light source
     bool showTrail = true;
 
-    // A fixed body still attracts others but is never moved by them. Useful for
-    // pinning the Sun so a scene does not drift out of view.
+    // A fixed body still attracts others but never moves: its velocity is zeroed
+    // on the next step. Useful for pinning the Sun so a scene does not drift out
+    // of view.
     bool fixed = false;
 
     // Trail history is bounded; see GravitySystem::trailLength.

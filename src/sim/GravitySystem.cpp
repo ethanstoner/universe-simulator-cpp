@@ -262,6 +262,12 @@ StepReport GravitySystem::step(double dt) {
     StepReport report;
     if (bodies_.empty() || dt == 0.0) return report;
 
+    // Zeroing only the acceleration would let a pinned body coast on whatever
+    // velocity it had when it was pinned.
+    for (CelestialBody& body : bodies_) {
+        if (body.fixed) body.velocity = Vec3(0.0);
+    }
+
     syncToState();
     if (!primed_) {
         primeAccelerations(*this, positions_, accelerations_);

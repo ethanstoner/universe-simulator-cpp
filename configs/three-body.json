@@ -8,7 +8,7 @@
       ],
       "emissive": true,
       "fixed": false,
-      "massKg": 1.9889199999999999e+30,
+      "massKg": 1.98841e+30,
       "name": "Star A",
       "positionMetres": [
         224396806050,
@@ -18,9 +18,9 @@
       "radiusMetres": 696340000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        105.9928462357793,
+        105.9792559914968,
         0,
-        -18542.084486839991
+        -18539.707048488039
       ]
     },
     {
@@ -31,7 +31,7 @@
       ],
       "emissive": true,
       "fixed": false,
-      "massKg": 1.9889199999999999e+30,
+      "massKg": 1.98841e+30,
       "name": "Star B",
       "positionMetres": [
         -112198403024.99995,
@@ -41,9 +41,9 @@
       "radiusMetres": 696340000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        16110.912627838667,
+        16108.846910707804,
         0,
-        9179.2497459603856
+        9178.0727962812016
       ]
     },
     {
@@ -54,7 +54,7 @@
       ],
       "emissive": true,
       "fixed": false,
-      "massKg": 2.0286984e+30,
+      "massKg": 2.0281782e+30,
       "name": "Star C",
       "positionMetres": [
         -112198403025.00011,
@@ -64,9 +64,9 @@
       "radiusMetres": 696340000,
       "showTrail": true,
       "velocityMetresPerSecond": [
-        -15898.926935367104,
+        -15896.888398724805,
         0,
-        9179.2497459603983
+        9178.0727962812143
       ]
     }
   ],

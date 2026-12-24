@@ -1,5 +1,6 @@
 #include "sim/Diagnostics.h"
 
+#include <algorithm>
 #include <cmath>
 
 #include "sim/GravitySystem.h"
@@ -36,20 +37,33 @@ SystemDiagnostics computeDiagnostics(const GravitySystem& system) {
         // energy would not be the energy the integrator is actually conserving.
         const double softeningSq = settings.softeningLength * settings.softeningLength;
         const double minDistanceSq = settings.minimumDistance * settings.minimumDistance;
+        // The tree has no per-pair clamp and softens by the same length instead;
+        // see GravitySystem::accelerations.
+        const bool barnesHut = settings.solver == GravitySolver::BarnesHut;
 
         for (std::size_t i = 0; i < bodies.size(); ++i) {
             for (std::size_t j = i + 1; j < bodies.size(); ++j) {
                 double distanceSq = lengthSquared(bodies[j].position - bodies[i].position);
+                const double massProduct = G * bodies[i].mass * bodies[j].mass;
                 switch (settings.stabilization) {
                     case Stabilization::None: break;
                     case Stabilization::Softening: distanceSq += softeningSq; break;
                     case Stabilization::MinDistance:
-                        distanceSq = std::max(distanceSq, minDistanceSq);
+                        if (barnesHut) {
+                            distanceSq += minDistanceSq;
+                        } else if (distanceSq < minDistanceSq) {
+                            // Inside the clamp the force is linear in r, so the
+                            // potential is a parabola that joins -Gmm/r at the
+                            // clamp radius d: -Gmm (3 d^2 - r^2) / (2 d^3).
+                            out.potentialEnergy -=
+                                massProduct * (3.0 * minDistanceSq - distanceSq) /
+                                (2.0 * minDistanceSq * std::sqrt(minDistanceSq));
+                            continue;
+                        }
                         break;
                 }
                 if (distanceSq <= 0.0) continue;
-                out.potentialEnergy -=
-                    G * bodies[i].mass * bodies[j].mass / std::sqrt(distanceSq);
+                out.potentialEnergy -= massProduct / std::sqrt(distanceSq);
             }
         }
     }

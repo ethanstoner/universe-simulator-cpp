@@ -27,9 +27,12 @@ void mergeInto(CelestialBody& into, const CelestialBody& other) {
                           (into.radius * into.radius * into.radius +
                            other.radius * other.radius * other.radius);
 
-    into.position = centreOfMass;
+    // A pinned body absorbs the mass but does not move.
+    if (!into.fixed) {
+        into.position = centreOfMass;
+        into.velocity = momentum / totalMass;
+    }
     into.mass = totalMass;
-    into.velocity = momentum / totalMass;
     into.radius = std::cbrt(volume * 3.0 / (4.0 * kPi));
     into.acceleration = Vec3(0.0);  // recomputed on the next force evaluation
     into.trail.clear();

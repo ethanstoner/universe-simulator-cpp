@@ -128,6 +128,44 @@ TEST(gravity_fixed_body_never_accelerates) {
     CHECK(glm::length(out[1]) > 0.0);
 }
 
+TEST(gravity_fixed_body_with_velocity_stays_put) {
+    // Pinning a body that is already moving -- ticking "Fixed" on a planet, or a
+    // config with a velocity on a fixed body -- used to remove only its
+    // acceleration, so it left in a straight line instead of stopping.
+    for (IntegratorType type : {IntegratorType::ExplicitEuler, IntegratorType::SymplecticEuler,
+                                IntegratorType::VelocityVerlet, IntegratorType::RungeKutta4}) {
+        GravitySystem system = makeBareSystem();
+        system.settings().integrator = type;
+        const Vec3 start(1.0e11, 0.0, 0.0);
+        CelestialBody planet = makeBody("planet", 6.0e24, start, Vec3(0.0, 0.0, 3.0e4));
+        planet.fixed = true;
+        system.add(planet);
+        system.add(makeBody("star", 2.0e30, Vec3(0.0)));
+        for (int i = 0; i < 100; ++i) system.step(3600.0);
+        CHECK(system.bodies()[0].position == start);
+        CHECK(system.bodies()[0].speed() == 0.0);
+        // The star is free, and must still feel the pinned planet.
+        CHECK(system.bodies()[1].speed() > 0.0);
+    }
+}
+
+TEST(gravity_fixed_body_stays_put_when_it_absorbs_another) {
+    GravitySystem system = makeBareSystem();
+    system.settings().collisionMode = CollisionMode::Merge;
+    CelestialBody anchor = makeBody("anchor", 3.0, Vec3(0.0));
+    anchor.radius = 1.0;
+    anchor.fixed = true;
+    CelestialBody incoming = makeBody("incoming", 1.0, Vec3(1.5, 0.0, 0.0), Vec3(-1.0, 0.0, 0.0));
+    incoming.radius = 1.0;
+    system.add(anchor);
+    system.add(incoming);
+    system.step(1.0e-3);
+    CHECK(system.size() == 1);
+    CHECK_NEAR(system.bodies()[0].mass, 4.0, 1e-15);
+    CHECK(system.bodies()[0].position == Vec3(0.0));
+    CHECK(system.bodies()[0].velocity == Vec3(0.0));
+}
+
 // -------------------------------------------------------------- stabilisation
 
 TEST(gravity_softening_bounds_acceleration_at_zero_separation) {
@@ -175,12 +213,56 @@ TEST(gravity_min_distance_clamps_denominator) {
     CHECK_REL(glm::length(out[1]), expected, 1e-12);
 }
 
+TEST(gravity_reported_energy_matches_the_force_in_every_stabilisation_mode) {
+    // The reported potential must be the one whose gradient is the applied
+    // force, or energy "drifts" while the integrator is doing nothing wrong.
+    // Minimum-distance mode used to report a flat potential inside the clamp,
+    // where the force is actually linear in r. The last case is the same mode
+    // under Barnes-Hut, which falls back to softening by the same length.
+    struct Case { Stabilization mode; GravitySolver solver; };
+    for (const Case& c : {Case{Stabilization::None, GravitySolver::Direct},
+                          Case{Stabilization::Softening, GravitySolver::Direct},
+                          Case{Stabilization::MinDistance, GravitySolver::Direct},
+                          Case{Stabilization::MinDistance, GravitySolver::BarnesHut}}) {
+        GravitySystem system;
+        system.settings().stabilization = c.mode;
+        system.settings().solver = c.solver;
+        system.settings().softeningLength = 100.0;
+        system.settings().minimumDistance = 100.0;
+        system.add(makeBody("a", 1.0e20, Vec3(0.0)));
+        system.add(makeBody("b", 1.0, Vec3(1.0, 0.0, 0.0)));
+
+        for (double r : {20.0, 90.0, 150.0}) {  // inside the clamp twice, then outside
+            auto potentialAt = [&](double x) {
+                system.bodies()[1].position.x = x;
+                return computeDiagnostics(system).potentialEnergy;
+            };
+            const double h = 1.0e-3;
+            const double slope = (potentialAt(r + h) - potentialAt(r - h)) / (2.0 * h);
+
+            std::vector<Vec3> out;
+            system.accelerations({Vec3(0.0), Vec3(r, 0.0, 0.0)}, out);
+            CHECK_REL(-slope, out[1].x, 1e-6);
+        }
+    }
+}
+
 // ------------------------------------------------------------ orbital algebra
 
 TEST(orbit_circular_speed_matches_earth) {
     // Earth's mean orbital speed is ~29.78 km/s.
     const double v = circularOrbitSpeed(constants::kSolarMass, constants::kAu);
     CHECK_NEAR(v, 29784.0, 60.0);
+}
+
+TEST(solar_mass_reproduces_the_measured_gm_of_the_sun) {
+    // GM of the Sun is known to ten digits; G and M separately are not. The
+    // product is what every orbit here is built on, so the two constants have
+    // to be a matching pair.
+    CHECK_REL(constants::kG * constants::kSolarMass, 1.32712440018e20, 1e-5);
+    // Earth's sidereal year, from Kepler's third law.
+    CHECK_NEAR(orbitalPeriod(constants::kSolarMass + constants::kEarthMass, 1.00000102 * constants::kAu) /
+                   constants::kDay, 365.2564, 0.002);
 }
 
 TEST(orbit_circular_speed_definition) {
