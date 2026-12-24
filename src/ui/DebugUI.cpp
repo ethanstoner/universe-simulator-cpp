@@ -406,7 +406,7 @@ void DebugUI::simulationPanel(engine::Application& app) {
     ImGui::SetItemTooltip(
         "Adds the leading post-Newtonian term. At strength 1 it advances "
         "Mercury's perihelion by 43 arcseconds per century, which the test "
-        "suite measures as 42.77. Off by default: the simulator is Newtonian "
+        "suite reproduces. Off by default: the simulator is Newtonian "
         "unless you ask for this.");
     if (settings.relativisticCorrection) {
         float strength = static_cast<float>(settings.relativisticStrength);

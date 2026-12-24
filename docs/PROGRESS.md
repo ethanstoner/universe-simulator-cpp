@@ -5,7 +5,7 @@ behaviour checked. For rendering work that means a frame was captured offscreen
 and looked at; for physics it means a test asserts the numbers.
 
 Current state: **all twelve success criteria met**, plus a visual polish pass
-and a UI hardening pass. 160 unit tests and a 41000-check application self-test,
+and a UI hardening pass. 164 unit tests and a 41,007-check application self-test,
 all passing (`ctest --test-dir build`).
 
 ---
@@ -358,17 +358,16 @@ reports the count.
 | M8 | Energy/momentum diagnostics reasonable | Peak drift < 1e-5 over a decade; momentum to 4e-14 |
 | M9 | Grid responds dynamically to mass | Single, double and triple wells captured |
 | M10 | Objects added at runtime | `--spawn` through the UI's own path; 7 bodies from 6 |
-| M11 | An added star disrupts existing orbits | Mercury +803%, Earth +531% vs <0.3% without it |
+| M11 | An added star disrupts existing orbits | Mercury +860%, Earth +788% vs <0.3% without it |
 | M12 | Extreme compact masses stay stable | All finite, sub-`c`; drift shown to be step-resolution |
 
 ---
 
 ## Not built, deliberately
 
-- Any relativistic physics. The seam is `GravitySystem::accelerations` plus the
-  `ForceModel` interface; see the end of `docs/PHYSICS.md`.
-- Barnes-Hut, octrees or compute-shader gravity. O(N^2) is entirely adequate for
-  the tens of bodies these scenes use.
-- Bloom and other post-processing.
+- Relativity beyond the pairwise 1PN correction. The seam is
+  `GravitySystem::accelerations` plus the `ForceModel` interface; see the end of
+  `docs/PHYSICS.md`.
+- Compute-shader gravity. Both solvers run on the CPU.
 - Real ephemeris data. Orbits start as circles at the semi-major axis, which
   keeps initial conditions deterministic and legible.

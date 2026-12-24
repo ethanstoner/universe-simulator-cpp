@@ -151,35 +151,38 @@ TEST(relativity_reproduces_mercurys_perihelion_precession) {
     // numerically. This is the classic test of general relativity, and getting
     // 43 arcsec per century out of an integrator is a strong signal that both
     // the correction and the integration are right.
-    const double years = 20.0;
+    //
+    // The run covers a whole number of orbits. The osculating perihelion also
+    // wobbles within each orbit, so stopping part-way round (20 years is 83.04
+    // orbits) leaves some of that wobble in the answer: 0.2 arcsec too low.
+    const double period = orbitalPeriod(constants::kSolarMass, kMercurySemiMajorAxis);
+    const double orbits = 83.0;
+    const double centuries = orbits * period / (100.0 * constants::kJulianYear);
 
     GravitySystem newtonian = makeTwoBody(kMercurySemiMajorAxis, kMercuryEccentricity,
                                           kMercuryMass, false);
     GravitySystem relativistic = makeTwoBody(kMercurySemiMajorAxis, kMercuryEccentricity,
                                              kMercuryMass, true);
 
-    const double dt = 600.0;
-    const double seconds = years * constants::kJulianYear;
+    const double dt = period / 12000.0;  // about 633 s
+    const double seconds = (orbits * 12000.0 + 0.5) * dt;  // exactly 996 000 steps
     const double baseline = measurePrecession(newtonian, seconds, dt);
     const double withCorrection = measurePrecession(relativistic, seconds, dt);
 
     // Subtracting the Newtonian run removes whatever numerical drift the
     // integrator contributes, leaving the physical effect.
-    const double measured =
-        (withCorrection - baseline) * kRadiansToArcsec * (100.0 / years);
+    const double measured = (withCorrection - baseline) * kRadiansToArcsec / centuries;
     const double expected =
         relativisticPerihelionAdvance(constants::kSolarMass, kMercurySemiMajorAxis,
                                       kMercuryEccentricity) *
-        (100.0 * constants::kJulianYear /
-         orbitalPeriod(constants::kSolarMass, kMercurySemiMajorAxis)) *
-        kRadiansToArcsec;
+        orbits * kRadiansToArcsec / centuries;
 
-    std::printf("         Mercury precession: measured %.2f, expected %.2f "
+    std::printf("         Mercury precession: measured %.3f, expected %.3f "
                 "arcsec/century\n", measured, expected);
 
     CHECK(measured > 0.0);  // prograde, as observed
-    CHECK_NEAR(measured, expected, 1.5);
-    CHECK_NEAR(measured, 43.0, 2.0);
+    CHECK_NEAR(measured, expected, 0.01);
+    CHECK_NEAR(measured, 42.98, 0.02);  // the textbook value
 }
 
 TEST(relativity_precession_measurement_does_not_depend_on_the_orbit_direction) {

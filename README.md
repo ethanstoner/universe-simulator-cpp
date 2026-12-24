@@ -19,9 +19,9 @@ clearly labelled as the visual analogy it is.
 ### Highlights
 
 - **Energy holds to better than 1e-5 relative drift over a simulated decade** of the inner solar system.
-- **Reproduces Mercury's relativistic precession:** 42.77 arcsec/century measured, against 43.00 predicted.
+- **Reproduces Mercury's relativistic precession:** 42.98 arcsec/century measured, against 42.98 predicted.
 - **4.8x faster gravity at 16,384 bodies** with a Barnes-Hut octree, at about 1.2% force error.
-- **160 unit tests and a 41,005-check OpenGL self-test.** CI builds every push on Linux, Windows and macOS.
+- **164 unit tests and a 41,007-check OpenGL self-test.** CI builds every push on Linux, Windows and macOS.
 
 **C++20 · OpenGL 3.3 · GLSL · Dear ImGui · CMake · GitHub Actions**
 
@@ -58,7 +58,7 @@ Built with AI assistance.
   whole system, so the prediction includes perturbation from every other
   body rather than being a Kepler ellipse.
 - Has an optional post-Newtonian correction that reproduces Mercury's
-  perihelion precession to **42.77 arcsec/century** against a predicted 43.
+  perihelion precession: **42.98 arcsec/century**, matching the closed form.
 
 ## Engineering highlights
 
@@ -78,7 +78,8 @@ The parts that were genuinely hard, and what they cost:
   drift over orbits 1-25 is compared against orbits 26-50, which is the property
   that actually separates a symplectic method from an accurate one. The inner
   solar system holds to better than **1e-5 relative energy drift over a
-  simulated decade**, and Earth completes exactly one orbit per Julian year.
+  simulated decade**, and Earth takes 365.256 days to go round, the sidereal
+  year.
 - **Time acceleration that does not corrupt the physics.** Up to 1e9x by taking
   *more fixed steps*, never a larger one, with a step budget that degrades into
   slow motion instead of freezing and reports when it is hit.
@@ -88,7 +89,7 @@ The parts that were genuinely hard, and what they cost:
   monotonically, which distinguishes unresolved-encounter truncation error from
   a masked singularity.
 - **Testability enforced by layering.** `sim/` has no OpenGL, GLFW or ImGui
-  dependency and is a separate static library, so all 160 unit tests run
+  dependency and is a separate static library, so all 164 unit tests run
   headless. The picking and scale maths were deliberately moved *into* `sim/`
   so they could be tested without a GL context.
 - **Barnes-Hut octree, measured rather than claimed.** `--benchmark` times it
@@ -100,14 +101,15 @@ The parts that were genuinely hard, and what they cost:
   momentum drift is *worse* than direct summation rather than pretending
   otherwise.
 - **Reproduces the classic test of general relativity.** An optional 1PN
-  correction advances Mercury's perihelion by a *measured* **42.77
-  arcsec/century** against the closed-form 43.00. Getting there required
+  correction advances Mercury's perihelion by a *measured* **42.98
+  arcsec/century** against the closed-form 42.98. Getting there required
   noticing that velocity Verlet precesses a Kepler orbit on its own -- about
   -37 arcsec/century at a 600 s step, the same order as the effect and in the
   opposite direction. The measurement differences a Newtonian run against a
-  relativistic one to cancel it, and a separate test proves that drift is
+  relativistic one over a whole number of orbits to cancel it, and a separate
+  test proves that drift is
   truncation error by showing it falls exactly 4x per halving of the step
-  (-149.98 / -37.49 / -9.37 arcsec/century at 1200 / 600 / 300 s).
+  (-149.97 / -37.49 / -9.37 arcsec/century at 1200 / 600 / 300 s).
 - **Trajectory forecasting that is not a conic section.** The predicted path
   is produced by stepping a *copy* of the live system with the same
   integrator, so it accounts for every other body. A test forecasts a quarter
@@ -157,7 +159,7 @@ same footage.
 <p align="center">
   <em>Left: relativistic perihelion precession, exaggerated 300000x so the
   rosette is visible in seconds. At strength 1 this is Mercury's real 43
-  arcseconds per century, measured by the test suite as 42.77. Right: Trojan
+  arcseconds per century, reproduced by the test suite. Right: Trojan
   swarms librating 60 degrees ahead of and behind Jupiter at L4 and L5,
   held there by nothing but the stability of the equilibrium.</em>
 </p>
@@ -197,15 +199,15 @@ build/bin/simcore-tests.exe          # or: ctest --test-dir build
 ```
 
 ```sh
-ctest --test-dir build            # 160 unit tests + the application self-test
+ctest --test-dir build            # 164 unit tests + the application self-test
 ctest --test-dir build -E selftest  # skip the test that needs a GPU
 ```
 
-160 unit tests with no third-party test framework, plus a self-test that drives
+164 unit tests with no third-party test framework, plus a self-test that drives
 every UI-reachable state transition against a real GL context (scene loading,
 spawning, deleting, focusing, the reset buttons, every integrator and
-stabilisation mode, and emptying the scene entirely) and checks 5000+ invariants
-afterwards.
+stabilisation mode, and emptying the scene entirely) and makes 41,007 checks
+along the way.
 
 ## Run
 
@@ -395,7 +397,7 @@ build/bin/universe-sim.exe --scene inner --spawn "Sun" --spawn-distance 14 \
 
 That prints each body's orbital radius before and after. With no spawn the
 planets move by under 0.3% over the same interval; with a star inserted at
-runtime, Mercury's distance from the origin grows by 803% and Earth's by 531% --
+runtime, Mercury's distance from the origin grows by 860% and Earth's by 788% --
 from nothing but the extra term in the pairwise sum.
 
 Progress and per-milestone results, including the bugs found along the way, are

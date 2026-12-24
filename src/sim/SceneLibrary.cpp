@@ -627,7 +627,7 @@ Scene scenePrecession() {
         "on and EXAGGERATED, so the perihelion visibly rotates in seconds "
         "instead of centuries and the orbit traces a rosette. At strength 1 "
         "this is the real effect that advances Mercury's perihelion by 43 "
-        "arcseconds per century, which the test suite measures as 42.77. The "
+        "arcseconds per century, which the test suite reproduces. The "
         "default here is 300000x that: a demonstration setting, not physics. "
         "Turn the strength down to 1 in the Simulation panel to see how small "
         "the true effect really is. Everything else remains Newtonian.";

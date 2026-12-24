@@ -24,7 +24,7 @@ Strictly SI: metres, kilograms, seconds.
 | `G` | 6.674 30e-11 m^3 kg^-1 s^-2 | CODATA 2018 |
 | `c` | 299 792 458 m/s | exact by definition |
 | AU | 149 597 870 700 m | exact by IAU definition |
-| Solar mass | 1.988 92e30 kg | |
+| Solar mass | 1.988 41e30 kg | measured GM of the Sun (1.327 124e20) divided by the `G` above |
 | Earth mass | 5.972 19e24 kg | |
 | Earth radius | 6 371 000 m | volumetric mean |
 
@@ -96,9 +96,11 @@ nothing observable while still bounding the force if a body is spawned on top of
 a planet.
 
 **Minimum distance** -- the separation used in the denominator is clamped to a
-floor, while the direction still comes from the true displacement.
+floor `d`, while the direction still comes from the true displacement. Inside
+the floor the force is therefore linear in `r`, and the matching potential is
+`-G m1 m2 (3 d^2 - r^2) / (2 d^3)`.
 
-The reported potential energy uses the *same* softening the force uses.
+The reported potential energy uses the *same* modification the force uses.
 Otherwise the diagnostic would not be measuring the energy the integrator is
 actually conserving.
 
@@ -251,7 +253,7 @@ term, and it produces a prograde perihelion advance of
 
 The classic test of general relativity. With the correction enabled at strength
 1, `tests/test_relativity.cpp` measures Mercury's perihelion advance at
-**42.77 arcsec/century** against a closed-form 43.00.
+**42.98 arcsec/century** against a closed-form 42.98.
 
 That measurement needs a caveat, and it is an interesting one. A Newtonian
 two-body orbit should not precess at all, because a Kepler ellipse is closed.
@@ -260,7 +262,7 @@ precesses, and on Mercury's eccentricity that artificial drift is
 
 | step | numerical precession |
 | --- | --- |
-| 1200 s | -149.98 arcsec/century |
+| 1200 s | -149.97 arcsec/century |
 | 600 s | -37.49 |
 | 300 s | -9.37 |
 
@@ -271,7 +273,9 @@ mostly integrator error.
 
 The measurement therefore differences a Newtonian run against a relativistic one
 with identical initial conditions and step size, which cancels the truncation
-error and leaves the physics. The dt-squared table above is itself a test: a bug
+error and leaves the physics. It also runs for a whole number of orbits: the
+osculating perihelion wobbles within each orbit, and stopping part-way round
+leaves about 0.2 arcsec/century of that wobble in the answer. The dt-squared table above is itself a test: a bug
 would not scale.
 
 ### What it is not
@@ -279,6 +283,11 @@ would not scale.
 - **Not the full Einstein-Infeld-Hoffmann N-body Lagrangian.** The genuine
   three-body cross terms are omitted, so this is exact only where one mass
   dominates -- which is the case the presets use it for.
+- **Not integrated at the full order of the method.** The term depends on
+  velocity, and every force evaluation uses the velocities from the start of the
+  step. The precession is unaffected, but the orbit gains a little energy: about
+  1e-9 of its binding energy per Mercury orbit at strength 1 and a 600 s step,
+  halving as the step halves, and proportionally more when exaggerated.
 - Not a geodesic integration, and not a change to the metric. There is still no
   event horizon, no lensing, no time dilation and no gravitational-wave
   radiation.
@@ -305,8 +314,9 @@ for ordinary bodies. That is the correct result, and the UI says so.
 
 **Not modelled:** event horizons, photon spheres, innermost stable circular
 orbits, gravitational lensing, gravitational redshift, time dilation, frame
-dragging, relativistic precession, gravitational-wave emission and inspiral, or
-any post-Newtonian correction whatsoever.
+dragging, and gravitational-wave emission and inspiral. The only relativistic
+term available is the optional 1PN correction above, and these presets leave it
+off.
 
 A body can be configured inside its own Schwarzschild radius. In reality that
 means a black hole; here it remains a Newtonian point mass, and the spawn panel
