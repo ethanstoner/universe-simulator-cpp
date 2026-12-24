@@ -85,6 +85,17 @@ int runSelfTest(Application& app) {
     g_failures = 0;
     g_checks = 0;
 
+    // The fastest time scale on the smallest step asks for billions of steps in
+    // one frame. That has to clamp to the budget, not overflow and stop.
+    {
+        TimeControl clock;
+        clock.fixedDt = 1.0 / 240.0;
+        clock.timeScale = 1.0e9;
+        check(clock.stepsForFrame(1.0 / 60.0) == clock.maxStepsPerFrame,
+              "time control: extreme time scale runs the full step budget");
+        check(clock.budgetExceeded, "time control: exceeded budget is reported");
+    }
+
     const std::vector<std::string> keys = sim::sceneKeys();
     std::printf("[selftest] %zu scenes\n", keys.size());
 

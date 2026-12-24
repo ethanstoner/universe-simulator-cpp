@@ -35,14 +35,18 @@ int TimeControl::stepsForFrame(double realDeltaSeconds) {
 
     accumulator += realDeltaSeconds * timeScale;
 
-    int steps = static_cast<int>(accumulator / fixedDt);
-    if (steps > maxStepsPerFrame) {
+    // Compared as a double: 1e9x on a 1/240 s step asks for more steps than an
+    // int can hold, and converting that first turned it into a negative count.
+    const double wanted = accumulator / fixedDt;
+    int steps = 0;
+    if (wanted >= static_cast<double>(maxStepsPerFrame) + 1.0) {
         steps = maxStepsPerFrame;
         budgetExceeded = true;
         // Drop the backlog rather than carrying it forward, which would make
         // the simulation try to catch up forever after one slow frame.
         accumulator = 0.0;
     } else {
+        steps = static_cast<int>(wanted);
         accumulator -= steps * fixedDt;
     }
 
