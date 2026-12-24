@@ -2,20 +2,11 @@
 
 [![CI](https://github.com/ethanstoner/universe-simulator-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/ethanstoner/universe-simulator-cpp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
-![OpenGL 3.3](https://img.shields.io/badge/OpenGL-3.3%20core-5586A4?logo=opengl&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-160%20unit%20%2B%2041005%20self--test%20checks-brightgreen)
 
 An interactive Newtonian N-body universe simulator in C++20 and OpenGL 3.3:
 real astronomical data, four selectable integrators, live conserved-quantity
 diagnostics, runtime body spawning, and a GPU-deformed "spacetime" grid that is
 clearly labelled as the visual analogy it is.
-
-Built warning-free on **four toolchains** -- MinGW g++ 16.2, MSVC 19.44,
-gcc 13.3 and clang 18.1. CI builds every push on Linux, Windows and macOS, and
-runs the OpenGL self-test headlessly on Linux through Mesa's software
-rasteriser, so continuous integration exercises the real GL path rather than
-only compiling.
 
 <p align="center">
   <img src="docs/media/demo.gif" width="720" alt="The inner solar system orbiting inside its gravitational well">
@@ -24,6 +15,17 @@ only compiling.
 <p align="center">
   <em>Every orbit here is produced by integrating a = &Sigma; G m / r&sup2;. Nothing is animated on a path.</em>
 </p>
+
+### Highlights
+
+- **Energy holds to better than 1e-5 relative drift over a simulated decade** of the inner solar system.
+- **Reproduces Mercury's relativistic precession:** 42.77 arcsec/century measured, against 43.00 predicted.
+- **4.8x faster gravity at 16,384 bodies** with a Barnes-Hut octree, at about 1.2% force error.
+- **160 unit tests and a 41,005-check OpenGL self-test.** CI builds every push on Linux, Windows and macOS.
+
+**C++20 · OpenGL 3.3 · GLSL · Dear ImGui · CMake · GitHub Actions**
+
+Built with AI assistance.
 
 ![The solar system with the control panels open](docs/images/hero.png)
 
